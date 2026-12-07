@@ -65,7 +65,7 @@
     {
       "source": ".agents/skills/argus/package-lock.json",
       "target": "plugins/realsee-skills/skills/argus/package-lock.json",
-      "size": 19900
+      "size": 19886
     },
     {
       "source": ".agents/skills/argus/package.json",
