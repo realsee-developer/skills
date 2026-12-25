@@ -18,7 +18,7 @@ npx skills add realsee-developer/skills@v2.4.0 --skill realsee-blender-reconstru
 npx skills add realsee-developer/skills@v2.4.0 --skill panotovr --agent codex
 ```
 
-For another host, use the [installation guide](docs/install-guides.md). The generated local Claude plugin includes all three skills. The dedicated repository Codex installer and Arkclaw ZIP contain only Argus. From a local checkout, replace the repository source with `.` to install the checked-out skill.
+For another host, use the [installation guide](docs/install-guides.md). The generated local Claude plugin includes all skills in this source tree. The dedicated repository Codex installer and Arkclaw ZIP contain only Argus. From a local checkout, replace the repository source with `.` to install the checked-out skill.
 
 For WorkBuddy, install the complete Argus directory at `~/.workbuddy/skills/argus` and install its locked dependencies. Follow the [WorkBuddy guide](docs/workbuddy.md); do not assume an `npx skills` WorkBuddy agent flag exists.
 
@@ -46,3 +46,24 @@ Argus v2.4.0 includes installed scripts: `node <skillDir>/scripts/check-local.mj
 ## Repository work only
 
 Read [AGENTS.md](AGENTS.md) before changing this repository. [Development](docs/development.md) describes `setup:local`, rebuilding distributions, and CI; those maintenance steps are not required merely to use a skill. See [Support](SUPPORT.md) for failures and capability access. [简体中文使用指南](docs/zh-CN/usage.md).
+
+## Realsee AI Public Beta (0.3.0)
+
+Use Codex, Claude Code, or Antigravity with the [global MCP service](https://mcp.realsee.ai/mcp). These skills are available in this source tree only, outside the stable release. Start with [Connect](.agents/skills/realsee-ai-connect/SKILL.md). See the [setup guide](https://developer.realsee.ai/ai/skills), ask in [#developer-help](https://discord.gg/JvxBZJkbNZ), or report a [skill issue](https://github.com/realsee-developer/skills/issues).
+
+- [realsee-ai-account](.agents/skills/realsee-ai-account/SKILL.md) — Check your Realsee account ID, authorized team, and permissions on realsee.ai.
+- [realsee-ai-albums](.agents/skills/realsee-ai-albums/SKILL.md) — Find or create space collections on realsee.ai.
+- [realsee-ai-cli](.agents/skills/realsee-ai-cli/SKILL.md) — Install, update, or troubleshoot the optional Realsee AI CLI for realsee.ai. Sign in or out from your terminal.
+- [realsee-ai-connect](.agents/skills/realsee-ai-connect/SKILL.md) — Connect Console and Editor on realsee.ai with a single sign-in from Codex, Claude Code, or Antigravity.
+- [realsee-ai-deliverables](.agents/skills/realsee-ai-deliverables/SKILL.md) — Find and download completed files on realsee.ai. Check task status, file formats, and expiration dates. Get a quote or generate panoramas, RAW files, 3D models, point clouds, videos, floor plans, and CAD files on request.
+- [realsee-ai-insights](.agents/skills/realsee-ai-insights/SKILL.md) — Analyze traffic, visitor activity, traffic sources, and geographic trends for a team or space on realsee.ai.
+- [realsee-ai-inspect](.agents/skills/realsee-ai-inspect/SKILL.md) — Inspect floors, viewpoints, panoramas, and 3D models on realsee.ai. Edit space details, display settings, tours, tags, measurements, images, models, and snapshots.
+- [realsee-ai-leads](.agents/skills/realsee-ai-leads/SKILL.md) — Review visitor messages on realsee.ai, update lead status, and edit internal notes.
+- [realsee-ai-manage](.agents/skills/realsee-ai-manage/SKILL.md) — Manage projects, spaces, and departments on realsee.ai. Create, rename, copy, or delete spaces, check costs, and manage activation, renewals, internal notes, and batch operations.
+- [realsee-ai-mcp](.agents/skills/realsee-ai-mcp/SKILL.md) — Set up or troubleshoot the shared Console and Editor connection to realsee.ai. Check missing tools, sign-in issues, and team permissions.
+- [realsee-ai-media](.agents/skills/realsee-ai-media/SKILL.md) — Find and preview media on realsee.ai. Upload supported files directly with the CLI or through a secure relay.
+- [realsee-ai-members](.agents/skills/realsee-ai-members/SKILL.md) — Find team members on realsee.ai, check their roles, edit their names, and move them between departments.
+- [realsee-ai-projects](.agents/skills/realsee-ai-projects/SKILL.md) — Search My Spaces on realsee.ai by project, space, owner, type, device, date, or status. Review capture details.
+- [realsee-ai-sharing](.agents/skills/realsee-ai-sharing/SKILL.md) — Share a space on realsee.ai with a link, QR code, or embed. Prepare unbranded links and channel drafts, or set a six-digit visitor PIN privately.
+- [realsee-ai-space](.agents/skills/realsee-ai-space/SKILL.md) — Look up a space on realsee.ai by its resource code. Check processing status, activation, access requirements, internal notes, and task history.
+- [realsee-ai-transfer](.agents/skills/realsee-ai-transfer/SKILL.md) — Check whether you can transfer spaces on realsee.ai, resolve blockers, and transfer ownership to a specific account and team.

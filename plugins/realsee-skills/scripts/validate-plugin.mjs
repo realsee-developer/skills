@@ -11,7 +11,7 @@ const skillPath = join(pluginRoot, 'skills', 'argus');
 const skillFile = join(skillPath, 'SKILL.md');
 const skillLicense = join(skillPath, 'LICENSE');
 const brandManifest = join(skillPath, 'assets', 'brand', 'manifest.json');
-const requiredSkillNames = ["argus","panotovr","realsee-blender-reconstruction"];
+const requiredSkillNames = ["argus","panotovr","realsee-ai-account","realsee-ai-albums","realsee-ai-cli","realsee-ai-connect","realsee-ai-deliverables","realsee-ai-insights","realsee-ai-inspect","realsee-ai-leads","realsee-ai-manage","realsee-ai-mcp","realsee-ai-media","realsee-ai-members","realsee-ai-projects","realsee-ai-sharing","realsee-ai-space","realsee-ai-transfer","realsee-blender-reconstruction"];
 const forbiddenLocalPath = ['', 'Users', ''].join('/');
 
 async function exists(path) {

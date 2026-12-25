@@ -145,3 +145,7 @@ npm run ci
 ### 本次许可更新范围
 
 通用工具包及非 Argus 技能使用日期为 2026-09-22 的 Realsee SDK License Agreement。Argus 研究项目、模型权重及 Argus 技能目录保留各自现有许可证，本次不修改这些文件。
+
+## Realsee AI Public Beta (0.3.0)
+
+当前源码新增 16 项技能，尚未纳入稳定版。支持 Codex、Claude Code 和 Antigravity。请参阅[连接说明](.agents/skills/realsee-ai-connect/SKILL.md)和[技能目录](llms.txt)。

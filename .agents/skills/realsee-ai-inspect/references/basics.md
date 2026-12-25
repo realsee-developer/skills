@@ -1,0 +1,32 @@
+### Space details, interface, initial view, tags and rulers
+
+For space and interface reads, optionally restrict `fields` to the requested keys. For tags (optional `type` = `text` or `image`, `state` = `applied` by default or read-only `draft`) and rulers, page with `next_cursor` as `cursor` and optional `limit`.
+
+- To filter `edit_ruler_list` to manual rulers, use `{"resource_code":"SPACE_ID","source":"manual"}` as the action input. Here `source` identifies the ruler type. Never use it to select a team.
+
+| User intent | Read and scope | Write only the requested values |
+| --- | --- | --- |
+| Space details | `edit_space_get` → `editable_fields` | `edit_space_update` takes `change` with string `name`, boolean `show_name` or string `introduction`. An empty introduction clears it. Use `change.address` alone for a detailed address up to 200 UTF-16 units without moving the pin. Never pair it with `location`. |
+| Display | `edit_interface_get` → `capabilities` | `edit_interface_update` takes `change` with boolean `show_3d_model`, boolean `search_box` or `measure_unit` (`metric` or `imperial`). Check unit permission separately. |
+| Initial view | `edit_initial_view_get` with the same `floor_ref` for a floor, omitted for global | `edit_initial_view_set` takes exactly one of `selection_ref` or `view`. Use `view` only for a verified visible `pano_index` and explicit numeric `longitude`, `latitude` and `fov` in radians. Flag possible cover changes. |
+| Text or image tag | `edit_tag_list` → `edit_tag_get` with exactly one of `tag_ref` or a numeric `id` for an applied tag. Check the requested type and permission. | For an applied point use `edit_tag_update` with `tag_ref`, the item revision and `change`. Send only `change.text` for a title. Preserve body, anchor, media and style. For position alone use `edit_tag_move` with `tag_ref` and exactly one of `selection_ref` or `anchor`. |
+| Manual ruler | `edit_ruler_list` → `edit_ruler_get` by `ruler_ref`. Require `manual` and editable. Exclude CAD, floor plan and preview lines. | `edit_ruler_create` takes `selection_ref` and optional `label` (up to 30 UTF-16 units). Use `edit_ruler_update` with `ruler_ref` and `change.label`. An empty label restores the measured display. A label or unit change leaves `length_m` unchanged. Do not replace endpoints unless requested. |
+
+- For a map pin, set `change.location` with confirmed `name`, `address`, numeric `latitude` and `longitude` in degrees, optionally `city`, `district`, `province`. Never guess coordinates. Confirm public exposure.
+- Use `edit_interface_get` with `fields: ["language"]` alone for the language revision. Send `change.language` alone (empty follows system). For toolbox changes use a regular interface revision with `change.toolbox` and only returned `measure`, `ruler` or `vr_glass` booleans.
+- Use `edit_ruler_create` or `edit_ruler_update` for metric_precision (cm/mm) and imperial_precision (1, 1/4, 1/8, 1/16). Update via change, using change.selection_ref from Five ruler to replace both panorama endpoints. Empty label restores measured text.
+- `edit_tag_update` accepts `description`, `icon_color` (#RRGGBB or default), `icon_scale` (0.6–1.2) and separately gated `line_length_m` and `keywords`. Only text points accept `extend` with permission. Use `change.anchor` only for a requested move.
+- Use the `edit_tag_group_list` revision for `edit_tag_group_update`. Set change.name to create, include group_ref to rename, or use group_ref with change.add_tag_ref for one ungrouped applied text point. No transfers or removals.
+
+#### Create and check tags
+
+- Require the hotspot and tag permissions plus the matching text or image permission. Use the applied list `revision` as `expected_revision`. For `edit_tag_create` supply `type`, title `text` (1–100 UTF-16 units), optional `description` (up to 600) and exactly one of `selection_ref` or `anchor`. Never infer a location. Use `dry_run=true` to validate a proposed write only after approval. Execution needs a separate one-time approval.
+- For a trusted local placement use `anchor.work_revision`, `anchor.position` (three world coordinates from a verified hit) and `anchor.view`. Match the current work, visible `pano_index` and direction. Camera `longitude` and `latitude` use radians, `fov` uses degrees (1 ≤ fov < 180). If the hit cannot be verified use a Five tag selection.
+- `edit_tag_batch_create` takes 1–10 `items` in one space. Give every item and every anchored creation a stable `key` (1–80 ASCII letters, digits, dots, underscores or hyphens). Reject duplicates. Match each key and item after saving. Distinguish `preview`, `created` and `already_exists`. On `uncertain` or `not_sent` reread the full list before deciding what remains. Never replay the whole batch. A single creation returns `collection_revision` separately from the new item revision.
+- Image tags use either `capture` (a verified camera with photo permission) or a same-space `media_ref` with `image_digest`. Never supply an arbitrary URL. Text tags take no image fields. Only images allow `ai_text` (1–600 UTF-16 units) with custom audio permission. On update use `change.capture` or `change.ai_text` only when requested. Check fees first. Read back the image identity and `ai_audio.status`. Report `pending` separately from `ready`.
+
+#### Upload one image for a tag
+
+`edit_media_upload` is a write requiring image permission. Verify the file, explain public storage, impact and cost, obtain separate user confirmation and one-time native approval. Supply `resource_code`, a basename `name`, exact byte `size` and lowercase hex `sha256`. Only JPEG or PNG up to 10 MiB and 64 million pixels is supported. This request returns a single-use `handle` and `expires_in`, not a usable image reference.
+
+Only an authorized local client can PUT the exact bytes to the same HTTPS origin at the Editor upload path specified by the current `edit_media_upload` contract before expiry. Use the single-use upload handle. Never forward OAuth credentials, follow redirects or use the Console library upload route. Use only the returned `media_ref` and the verified digest as `image_digest` for the tag. Never expose the handle, headers, bytes or asset links in chat. Without a supported transfer path, stop before reserving an upload. A digest alone is valid only for a dry run of a proposed upload. Saving the tag requires fresh approval.
