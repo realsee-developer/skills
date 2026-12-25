@@ -1,0 +1,25 @@
+name: Documentation issue
+description: Report missing, unclear, or outdated instructions or a broken link.
+title: "[Documentation]: "
+body:
+  - type: markdown
+    attributes:
+      value: Use only public links and sanitized examples. Remove credentials and private data.
+  - type: input
+    id: location
+    attributes:
+      label: Public URL or file path and section
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is unclear or incorrect?
+      description: Describe the task and where the instructions stopped helping.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested change
+      description: Include a corrected example or link if available.

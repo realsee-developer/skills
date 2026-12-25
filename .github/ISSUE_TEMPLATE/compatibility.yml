@@ -1,0 +1,34 @@
+name: Compatibility report
+description: Report a skill that behaves differently across hosts or environments.
+title: "[Compatibility]: "
+body:
+  - type: markdown
+    attributes:
+      value: Omit tokens, authorization codes, private links, account identifiers, and customer data.
+  - type: input
+    id: skill
+    attributes:
+      label: Skill and version or commit
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Host, host version, operating system, and installation method
+      description: For Realsee AI Public Beta, specify Codex, Claude Code, or Antigravity.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include a sanitized example and any relevant runtime version.
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: Expected and actual behavior
+      description: If known, include the last working version or another host where it works.
+    validations:
+      required: true
