@@ -1,7 +1,7 @@
 ---
 name: realsee-ai-connect
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 description: Connect Console and Editor on realsee.ai with a single sign-in from Codex, Claude Code, or Antigravity.
 ---
 
@@ -25,7 +25,7 @@ For add-on task details, private downloads, export quotes and generation use rea
 
 OAuth issuer `https://mcp.realsee.ai`. Use `/.well-known/oauth-protected-resource/mcp`, `/.well-known/oauth-authorization-server` and root `/oauth/*` on that origin. Retired endpoints do not redirect. When replacing a retired endpoint, require fresh consent. Never migrate an old token.
 
-Reply in the user's language. Check available tools first. For advice only, explain without connecting.
+Reply in the user's language. For advice only, explain without connecting. If the initial list omits `whoami`, search the selected connection by exact tool name, including deferred tools when supported. If unavailable, stop. Never substitute a department lookup.
 
 ## Choose the service first
 
@@ -70,6 +70,10 @@ The optional terminal CLI has its own grant. Never use it to repair or verify a 
 
 Use `project_search` for candidates and `space_get` for details. Confirm ambiguous spaces. For structure use `console_read` with action `vr_inspect`.
 
+- For “Check this folder's deliveries”, use realsee-ai-projects for exact membership, realsee-ai-space for each project's access, realsee-ai-deliverables for existing files and realsee-ai-inspect for quality checks. Use explicit selections if folder scope cannot be verified. Never widen to all projects, infer project rights from team permissions, generate, download or share during a check.
+- Use realsee-ai-inspect for route reachability and save verification, VReo draft review and panorama authenticity questions. Keep reviews read-only.
+- Use realsee-ai-insights for traffic changes and realsee-ai-leads for a sales follow-up list. Never identify visitors from analytics, change lead status or send messages as part of a review.
+
 ## Manage projects in this host
 
 Use only current, discovered tools. For a user-requested change, verify the team and availability of the requested action, resolve the exact target, and follow the host’s native approval policy. Stop on denial. Never provide confirmation on the user's behalf or retry an uncertain mutation. Use the management skill when available.
@@ -81,6 +85,8 @@ Replace example values with verified business data. For transfers, DEST identifi
 <!-- realsee:contract -->
 
 Console and Editor share one authorized team per regional MCP connection. Check the team with `whoami {}`. If access is denied or the team must change, stop and ask the user to reauthorize through the host’s MCP settings. Verify the team again before continuing. Use listed standalone tools directly. For `console_read`, check `console_describe` first, then call e.g. `{"action":"lead_list","input":{"status":"unprocessed"}}`.
+
+Folder admins on realsee.ai can use `project_search` with `{"folder_keyword":"East"}` to find folders. Confirm ambiguous names by ID. For the read-only member view, use `{"folder_id":"1","folder_keyword":"","page_size":1,"verify_spaces":true}`. An empty keyword lists all projects. A nonblank keyword filters projects. Omitting `folder_keyword` selects the admin view. Membership is checked on each member-view request. On denial or error, stop without switching views. Keep the same arguments and pass each nonempty `folder_page.next` as `after`, even after an empty page. Only use `pair_verified` rows for space checks.
 
 | Tool | Arguments | Result fields |
 | --- | --- | --- |
@@ -125,8 +131,8 @@ Console and Editor share one authorized team per regional MCP connection. Check 
 | `entity_search` | `{"resource_code":"SPACE_ID","keywords":"Studio"}` | `page`, `page_size`, `total`, `total_pages`, `list` |
 | `space_remark_get` | `{"resource_code":"SPACE_ID"}` | `resource_code`, `name`, `internal_remark`, `revision` |
 | `space_remark_update` | `{"resource_code":"SPACE_ID","expected_name":"Studio","expected_revision":"0000000000000000000000000000000000000000000000000000000000000000","internal_remark":"Reviewed"}` | `status`, `project_id`, `resource_code` |
-| `project_search` | `{"page":1,"page_size":10}` | `page`, `page_size`, `total`, `total_pages`, `list` |
-| `space_get` | `{"resource_code":"SPACE_ID"}` | `project_id`, `resource_code`, `name`, `project_type`, `main_status`, `active_status`, `observer_num`, `status`, `device_type_text`, `create_timestamp`, `active_timestamp`, `in_active_period`, `password_required` |
+| `project_search` | `{"page":1,"page_size":10}` | `page`, `page_size`, `total`, `total_pages`, `pair_verified`, `folders`, `folder_page`, `list` |
+| `space_get` | `{"resource_code":"SPACE_ID"}` | `project_id`, `resource_code`, `name`, `project_type`, `main_status`, `active_status`, `observer_num`, `status`, `device_type_text`, `create_timestamp`, `active_timestamp`, `in_active_period`, `password_required`, `project_access` |
 | `project_get` | `{"project_id":"PROJECT_ID"}` | `project_id`, `name`, `project_type`, `device_type_text`, `status`, `status_text`, `sub_status` |
 | `space_activity_list` | `{"resource_code":"SPACE_ID","page":1}` | `resource_code`, `page`, `page_size`, `total`, `total_pages`, `list` |
 | `deliverable_quote` | `{"resource_code":"SPACE_ID","task_type":"panorama"}` | `resource_code`, `task_type`, `options`, `result`, `price`, `approval`, `expires_in` |

@@ -2,6 +2,6 @@
 
 [简体中文](README.zh-CN.md)
 
-Analyze traffic, visitor activity, traffic sources, and geographic trends for a team or space on realsee.ai.
+Review operations on realsee.ai. Compare traffic, visitor actions, sources and geography and flag declines.
 
-Read the [instructions](SKILL.md) or the [setup guide](https://developer.realsee.ai/ai/skills).
+Read the [instructions](SKILL.md) or the [setup guide](https://developer.realsee.ai/skills).

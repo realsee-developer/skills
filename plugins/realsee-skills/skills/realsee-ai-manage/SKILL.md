@@ -1,7 +1,7 @@
 ---
 name: realsee-ai-manage
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 description: Manage projects, spaces, and departments on realsee.ai. Create, rename, copy, or delete spaces, check costs, and manage activation, renewals, internal notes, and batch operations.
 ---
 
@@ -29,6 +29,8 @@ For a requested change, verify the region, authorized team and current permissio
 
 For spaces, resolve a name with `project_search`. For one-space operations, require exactly one space. For batch operations, verify that all targets belong to the authorized team before preview. Use the explicit ordered set from the current question and respect the operation limit. Verify the exact resource code and current state with `space_get` before acting. Never substitute a project ID for a resource code.
 
+Use realsee-ai-projects for project folders and realsee-ai-space for current project rights. Only if `space_get` advertises `include_project_access`, request it with true for permission checks. Keep `disposition`, `manage` and other decisions separate. Missing decisions are unknown. Never infer permission from team access, a shared project or another target. Respect denials, recheck the exact operation and stop if required authority cannot be verified. A folder review authorizes no move, grant or batch operation.
+
 | Intent | Operation |
 | --- | --- |
 | Find a department | `department_list` returns the visible tree as paginated rows. Resolve names using parent IDs. Ask when several nodes match. |
@@ -42,7 +44,7 @@ For spaces, resolve a name with `project_search`. For one-space operations, requ
 | Entity bindings | Binding changes are unavailable on realsee.ai. Do not invoke `space_bind` or `space_unbind`. |
 | Delete | `space_delete` only for an explicit deletion request. Warn that data and links may be lost permanently. |
 
-Use only the selected operation with the arguments in its discovered schema. Summarize the region, team, exact target, intended change and consequences. Use the host's native approval policy. The host may ask, block or automatically allow a call. Never change approval settings, supply a confirmation flag or claim a person approved an automatic decision. Stop on denial or cancellation. Do not assume a second confirmation will appear.
+Use only the selected operation with the arguments in its discovered schema. Summarize the region, team, exact target, intended change and consequences. Use the host's native approval policy. For risky or billable actions, explain the cost and recovery limits, obtain second explicit confirmation and require fresh one-time native approval. Stop on automatic approval for those actions. Never change approval settings or supply a confirmation flag. Stop on denial or cancellation.
 
 For changes to an existing space or department, pass its last observed name as `expected_name` when the schema offers it. On a conflict, read the object again and resolve the discrepancy with the user. For deletion, deactivation or cancellation of renewal, require an explicit request for that action and identify the impact before invoking the tool. A request for a preview never authorizes a write.
 

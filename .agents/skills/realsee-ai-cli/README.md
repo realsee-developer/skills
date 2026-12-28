@@ -4,4 +4,4 @@
 
 Install, update, or troubleshoot the optional Realsee AI CLI for realsee.ai. Sign in or out from your terminal.
 
-Read the [instructions](SKILL.md) or the [setup guide](https://developer.realsee.ai/ai/skills).
+Read the [instructions](SKILL.md) or the [setup guide](https://developer.realsee.ai/skills).

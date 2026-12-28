@@ -1,7 +1,7 @@
 ---
 name: realsee-ai-media
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 description: Find and preview media on realsee.ai. Upload supported files directly with the CLI or through a secure relay.
 ---
 

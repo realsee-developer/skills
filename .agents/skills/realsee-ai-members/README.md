@@ -4,4 +4,4 @@
 
 Find team members on realsee.ai, check their roles, edit their names, and move them between departments.
 
-Read the [instructions](SKILL.md) or the [setup guide](https://developer.realsee.ai/ai/skills).
+Read the [instructions](SKILL.md) or the [setup guide](https://developer.realsee.ai/skills).
