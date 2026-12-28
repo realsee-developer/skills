@@ -13,7 +13,9 @@ permissions:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on:
+      group: realsee-ci
+      labels: realsee-ci
 
     steps:
       - name: Checkout
