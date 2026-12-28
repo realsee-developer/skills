@@ -1,8 +1,8 @@
 ---
 name: realsee-ai-insights
 metadata:
-  version: "0.3.0"
-description: Analyze traffic, visitor activity, traffic sources, and geographic trends for a team or space on realsee.ai.
+  version: "0.3.1"
+description: Review operations on realsee.ai. Compare traffic, visitor actions, sources and geography and flag declines.
 ---
 
 # Report traffic and visitor actions
@@ -33,6 +33,14 @@ Choose team scope or resolve one space with `project_search`. Use an exact resou
 - Use `insight_increment_summary` for traffic and aggregate actions. Use `insight_increment_list` with dimension source or geography for a breakdown. Use `insight_action_list` for action counts, including clicks on contact methods. They do not identify visitors or establish conversions.
 
 Report period, timezone, scope, units when known and any pagination limits. Distinguish zero, no rows, unavailable metrics and access errors. Do not infer an export URL or reveal contact details.
+
+## Prepare an operations review (read-only)
+
+For “Which spaces lost visits last week and what should we check?”, confirm the metric, timezone and two comparable completed periods. For a folder or shared project, resolve only the visible selection with realsee-ai-projects. Recheck each `resource_code` with `space_get`. Use the same spaces in both periods. Never expand a shared selection to team reports.
+
+1. Read `space_access_stats` per space for both ranges, or use the paginated operation rows for an explicitly requested team report. Match by code and dates. Record incomplete coverage and recent activation separately. A missing period is unknown.
+2. Give baseline, current value, absolute change and percentage change only for a nonzero baseline. Distinguish page views (`pv`) from unique visitors (`uv`). Check the daily series for isolated spikes. Use the same scope for any requested source or interaction breakdown. Label possible causes as hypotheses.
+3. Prioritize follow-up by the requested metric. Return the observed change and a concrete next check for each flagged space. Use realsee-ai-leads only for authorized message review. Never link an anonymous click to a lead, infer a sale, export data, change settings or contact anyone during this review.
 
 ## Report one space
 

@@ -2,6 +2,6 @@
 
 [简体中文](README.zh-CN.md)
 
-Find and download completed files on realsee.ai. Check task status, file formats, and expiration dates. Get a quote or generate panoramas, RAW files, 3D models, point clouds, videos, floor plans, and CAD files on request.
+Run read-only batch delivery checks on realsee.ai for missing, expired or restricted files. Download, quote or generate panoramas, RAW, models, point clouds, videos, floor plans or CAD on request.
 
-Read the [instructions](SKILL.md) or the [setup guide](https://developer.realsee.ai/ai/skills).
+Read the [instructions](SKILL.md) or the [setup guide](https://developer.realsee.ai/skills).

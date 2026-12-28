@@ -2,6 +2,6 @@
 
 [简体中文](README.zh-CN.md)
 
-Review visitor messages on realsee.ai, update lead status, and edit internal notes.
+Triage visitor messages and draft sales follow-ups on realsee.ai. Update lead status or notes on request.
 
-Read the [instructions](SKILL.md) or the [setup guide](https://developer.realsee.ai/ai/skills).
+Read the [instructions](SKILL.md) or the [setup guide](https://developer.realsee.ai/skills).

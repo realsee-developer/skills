@@ -2,6 +2,6 @@
 
 [简体中文](README.zh-CN.md)
 
-Search My Spaces on realsee.ai by project, space, owner, type, device, date, or status. Review capture details.
+Find project folders on realsee.ai. Search spaces by ID, owner, type, device, date or status. Check shared project permissions and capture details.
 
-Read the [instructions](SKILL.md) or the [setup guide](https://developer.realsee.ai/ai/skills).
+Read the [instructions](SKILL.md) or the [setup guide](https://developer.realsee.ai/skills).

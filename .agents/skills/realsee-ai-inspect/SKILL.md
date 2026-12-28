@@ -1,8 +1,8 @@
 ---
 name: realsee-ai-inspect
 metadata:
-  version: "0.3.0"
-description: Inspect floors, viewpoints, panoramas, and 3D models on realsee.ai. Edit space details, display settings, tours, tags, measurements, images, models, and snapshots.
+  version: "0.3.1"
+description: Check VR quality, floors, viewpoints, routes, VReo narration drafts and panorama authenticity on realsee.ai. Edit spaces, display, tours, tags, measurements, images, models and snapshots.
 ---
 
 # Inspect a VR or edit a VR
@@ -37,13 +37,11 @@ After reauthorization, discard previous selections, plans and approvals. Redisco
 
 ## Console inspection (read-only)
 
-Use Console action `vr_inspect` for structural questions.
+For structural questions or a delivery quality check, verify each selected project and space with `space_get`. Read the quality checklist in `references/spatial.md`. Keep reviews read-only. Never run repairs, processing, publication or sharing.
 
-Use `console_read` with `{"action":"vr_inspect","input":{"resource_code":"SPACE_ID","page":1,"page_size":10}}`. Replace SPACE_ID with the exact identifier from the user or a confirmed `project_search` result. Never request passwords or Editor links.
+For `vr_inspect`, use `console_read` with `{"action":"vr_inspect","input":{"resource_code":"SPACE_ID","page":1,"page_size":10}}`. Replace SPACE_ID with the exact identifier from the user or a confirmed `project_search` result. Never request passwords or Editor links.
 
-- Check the returned resource_code. Floors summarize the full set of observers. For a viewpoint count, use `total` from the matching space, even when the first page is empty. If the count is missing, report it as unknown. When comparing Console and Editor, check each result independently. Only viewpoints are paginated (default 10, maximum 50). Report unknown floor_index separately. A floor index is not necessarily a displayed floor number.
-- Keep the original viewpoint index. If showing a one-based point number, label it explicitly and retain the original index. Do not assume every point is visible to visitors.
-- has_model_reference indicates that the data references a model. It does not establish renderability or measurable geometry. Never infer room names, tags, exact dimensions or visitor visibility from counts. For a space still processing, explain that inspection is not ready.
+Check the returned space code. Use `total` for viewpoint count, even on an empty page. Report missing counts as unknown. A model reference cannot establish renderability or prove delivery. Use realsee-ai-deliverables for file evidence.
 
 For sign-in, team or permission issues, stop and follow the MCP guidance above. Do not try the CLI, another account or a public page. Report an unavailable service separately from an empty result.
 
@@ -54,7 +52,7 @@ Editor defaults to compact on the same connection as Console. Keep the authorize
 Distinguish analysis, drafts and explicit writes. Read only missing facts. Never open Five for text. Group related drafts and flag conflicts. Verify fresh permissions, revision and approval per write. Use Console for projects, ordinary renames, activation, sharing, analytics, media library and deliverables. Resolve Editor media again. Never pass Console codes, links or handles as Editor references.
 
 1. Resolve one exact `resource_code`. Ask if ambiguous. Pass it on every Editor call. Call `edit_context_get` with `{"resource_code":"SPACE_ID"}`. If supported, add `for_actions` with just the 1–5 exact canonical action IDs needed now. Reuse its field and selection capabilities. Use `edit_capability_list` with the same resource only if those fields are missing or a full inventory is requested. Match the resource and `work_revision`. Respect existing Editor permissions for this `work_type` and `scene`. Require the requested action ID in `actions` and check applicable `space_fields`, `interface_fields` and `selection_purposes`.
-2. Read only the spatial facts needed. For floors use `edit_floor_list`, for viewpoints use `edit_observer_list`, each with `{"resource_code":"SPACE_ID"}`. Narrow observers by returned `floor_ref` and page with `offset` and `limit` as needed. For placement, views, routes and connections use only visible `pano_index` values from the same work revision. Discard stale references. Never infer them from display numbers or Console indices. Use `edit_work_get` only for authorized local processing of visible panoramas and model geometry. Keep the full Work and asset URLs out of chat. A point index alone cannot establish a physical anchor.
+2. For floors use `edit_floor_list`, for viewpoints use `edit_observer_list`, each with `{"resource_code":"SPACE_ID"}`. Narrow observers by returned `floor_ref` and page with `offset` and `limit`. Use only visible `pano_index` values from the same work revision. Never infer them from display numbers or Console indices. Use `edit_work_get` for authorized local analysis of visible panoramas, connections and model geometry. Keep the full Work and asset URLs out of chat. A point index alone cannot establish a physical anchor.
 3. Read the target first. Infer the smallest change from the conversation and existing values. Skip unchanged objects and preserve unrelated settings, geometry and order. If one save changes a shared revision, read again and compare pending targets before continuing. Stop on conflict. For advice or a draft, stop before calling any write. Examples show action inputs. For lists with `offset` or `cursor`, `limit` defaults to 50 (maximum 100). State page coverage. Never infer absence from one partial page.
 
 Never send Editor actions through `console_read`. For `for_actions`, use the matching `specs[].tool` returned by `edit_context_get`. Expect `edit_read` or legacy `edit_read_*` for reads, one of five `edit_change_*` tools for writes. Never infer a route or retry another name. If tool equals action, call it directly. Otherwise send `action` and `input` to the returned domain tool. Never call hidden names. Require approval for each write and all arguments.
@@ -88,14 +86,14 @@ Read only the matching reference below before using its tools. Paths are relativ
 
 - [Space details, interface, initial view, text and image tags, uploads and rulers](references/basics.md)
 - [Company, contacts and people](references/profile.md)
-- [Visitor display, entrance and music](references/display.md)
+- [3D model visibility, initial mode, entrance animations and music](references/display.md)
 - [Extra attachments](references/attachments.md)
-- [Fast tours and routes](references/tours.md)
-- [Narration, speech synthesis, timed captions and publication](references/narration.md)
-- [Points, floor plans and model edits](references/spatial.md)
+- [Fast tours, route planning, disconnection impact and save checks](references/tours.md)
+- [VReo draft review, speech, timed captions and first publication](references/narration.md)
+- [Quality checklist, point visibility, connections, floor plans and models](references/spatial.md)
 - [Replace or discard a generated model](references/replacement.md)
 - [Area, object and video annotations](references/annotations.md)
-- [Image adjustments and task status](references/images.md)
+- [Imagery badge, blur and replacement impact, recovery checks and image tasks](references/images.md)
 - [Snapshots](references/snapshots.md)
 
 ### Select geometry only when needed

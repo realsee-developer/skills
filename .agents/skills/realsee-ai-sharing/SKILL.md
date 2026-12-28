@@ -1,7 +1,7 @@
 ---
 name: realsee-ai-sharing
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 description: Share a space on realsee.ai with a link, QR code, or embed. Prepare unbranded links and channel drafts, or set a six-digit visitor PIN privately.
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: realsee-ai-cli
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 description: Install, update, or troubleshoot the optional Realsee AI CLI for realsee.ai. Sign in or out from your terminal.
 ---
 
@@ -15,7 +15,7 @@ Use this workflow for local or terminal requests. Remote account checks do not r
 
 1. Check for an existing `realsee-ai` command before installing. Use `realsee-ai --version` and `realsee-ai doctor` for a requested local diagnostic. Check platform, version, installation, channel and update configuration. A required version is a compatibility target, not proof of a deployed service.
 2. For a machine without Node.js, select one verified native release for macOS, Linux or Windows, matching arm64 or x64. Verify SHA-256 against the trusted release's SHA256SUMS. Name it `realsee-ai` or `realsee-ai.exe` on Windows. On macOS and Linux preserve executable permission. Use a user-owned directory on PATH and restart the host if needed. Do not bypass system security warnings.
-3. For npm, use Node.js 22.18 or newer. Check the [CLI guide](https://developer.realsee.ai/ai/cli) first. For Public Beta, verify that the npm `beta` channel points to `0.3.0` before installing. Pin it with `npm install -g @realsee/realsee-ai-cli@0.3.0`. Stop if the channel or version does not match. For an approved offline package, first verify the archive and use `npm install -g --offline --ignore-scripts ./realsee-ai-cli-VERSION.tgz` from its directory, substituting the actual version. Never invent download links, assume public availability or install both copies on PATH.
+3. For npm, use Node.js 22.18 or newer. Check the [CLI guide](https://developer.realsee.ai/cli) first. For Public Beta, verify that the npm `beta` channel points to `0.3.1` before installing. Pin it with `npm install -g @realsee/realsee-ai-cli@0.3.1`. Stop if the channel or version does not match. For an approved offline package, first verify the archive and use `npm install -g --offline --ignore-scripts ./realsee-ai-cli-VERSION.tgz` from its directory, substituting the actual version. Never invent download links, assume public availability or install both copies on PATH.
 4. Verify the resulting version and doctor output. If a prerequisite is missing, explain what to fix. Do not install a different tool or replace an existing binary without intent.
 
 ## Authorize the CLI independently

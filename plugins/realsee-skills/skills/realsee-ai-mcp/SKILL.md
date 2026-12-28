@@ -1,7 +1,7 @@
 ---
 name: realsee-ai-mcp
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 description: Set up or troubleshoot the shared Console and Editor connection to realsee.ai. Check missing tools, sign-in issues, and team permissions.
 ---
 

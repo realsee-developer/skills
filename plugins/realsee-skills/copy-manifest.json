@@ -536,17 +536,17 @@
     {
       "source": ".agents/skills/realsee-ai-account/README.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-account/README.md",
-      "size": 257
+      "size": 254
     },
     {
       "source": ".agents/skills/realsee-ai-account/README.zh-CN.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-account/README.zh-CN.md",
-      "size": 231
+      "size": 228
     },
     {
       "source": ".agents/skills/realsee-ai-account/SKILL.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-account/SKILL.md",
-      "size": 6126
+      "size": 6272
     },
     {
       "source": ".agents/skills/realsee-ai-albums/LICENSE",
@@ -556,17 +556,17 @@
     {
       "source": ".agents/skills/realsee-ai-albums/README.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-albums/README.md",
-      "size": 225
+      "size": 222
     },
     {
       "source": ".agents/skills/realsee-ai-albums/README.zh-CN.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-albums/README.zh-CN.md",
-      "size": 230
+      "size": 227
     },
     {
       "source": ".agents/skills/realsee-ai-albums/SKILL.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-albums/SKILL.md",
-      "size": 4162
+      "size": 4327
     },
     {
       "source": ".agents/skills/realsee-ai-cli/LICENSE",
@@ -576,17 +576,17 @@
     {
       "source": ".agents/skills/realsee-ai-cli/README.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-cli/README.md",
-      "size": 286
+      "size": 283
     },
     {
       "source": ".agents/skills/realsee-ai-cli/README.zh-CN.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-cli/README.zh-CN.md",
-      "size": 227
+      "size": 224
     },
     {
       "source": ".agents/skills/realsee-ai-cli/SKILL.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-cli/SKILL.md",
-      "size": 6069
+      "size": 6066
     },
     {
       "source": ".agents/skills/realsee-ai-connect/LICENSE",
@@ -596,17 +596,17 @@
     {
       "source": ".agents/skills/realsee-ai-connect/README.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-connect/README.md",
-      "size": 282
+      "size": 279
     },
     {
       "source": ".agents/skills/realsee-ai-connect/README.zh-CN.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-connect/README.zh-CN.md",
-      "size": 231
+      "size": 228
     },
     {
       "source": ".agents/skills/realsee-ai-connect/SKILL.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-connect/SKILL.md",
-      "size": 21501
+      "size": 23084
     },
     {
       "source": ".agents/skills/realsee-ai-deliverables/LICENSE",
@@ -616,17 +616,17 @@
     {
       "source": ".agents/skills/realsee-ai-deliverables/README.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-deliverables/README.md",
-      "size": 405
+      "size": 377
     },
     {
       "source": ".agents/skills/realsee-ai-deliverables/README.zh-CN.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-deliverables/README.zh-CN.md",
-      "size": 236
+      "size": 233
     },
     {
       "source": ".agents/skills/realsee-ai-deliverables/SKILL.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-deliverables/SKILL.md",
-      "size": 8439
+      "size": 12595
     },
     {
       "source": ".agents/skills/realsee-ai-insights/LICENSE",
@@ -636,17 +636,17 @@
     {
       "source": ".agents/skills/realsee-ai-insights/README.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-insights/README.md",
-      "size": 288
+      "size": 284
     },
     {
       "source": ".agents/skills/realsee-ai-insights/README.zh-CN.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-insights/README.zh-CN.md",
-      "size": 232
+      "size": 229
     },
     {
       "source": ".agents/skills/realsee-ai-insights/SKILL.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-insights/SKILL.md",
-      "size": 5225
+      "size": 6499
     },
     {
       "source": ".agents/skills/realsee-ai-inspect/LICENSE",
@@ -656,12 +656,12 @@
     {
       "source": ".agents/skills/realsee-ai-inspect/README.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-inspect/README.md",
-      "size": 342
+      "size": 363
     },
     {
       "source": ".agents/skills/realsee-ai-inspect/README.zh-CN.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-inspect/README.zh-CN.md",
-      "size": 231
+      "size": 228
     },
     {
       "source": ".agents/skills/realsee-ai-inspect/references/annotations.md",
@@ -676,22 +676,22 @@
     {
       "source": ".agents/skills/realsee-ai-inspect/references/basics.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-inspect/references/basics.md",
-      "size": 6422
+      "size": 6507
     },
     {
       "source": ".agents/skills/realsee-ai-inspect/references/display.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-inspect/references/display.md",
-      "size": 2008
+      "size": 4288
     },
     {
       "source": ".agents/skills/realsee-ai-inspect/references/images.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-inspect/references/images.md",
-      "size": 4864
+      "size": 7111
     },
     {
       "source": ".agents/skills/realsee-ai-inspect/references/narration.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-inspect/references/narration.md",
-      "size": 4138
+      "size": 7507
     },
     {
       "source": ".agents/skills/realsee-ai-inspect/references/profile.md",
@@ -711,17 +711,17 @@
     {
       "source": ".agents/skills/realsee-ai-inspect/references/spatial.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-inspect/references/spatial.md",
-      "size": 4083
+      "size": 6334
     },
     {
       "source": ".agents/skills/realsee-ai-inspect/references/tours.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-inspect/references/tours.md",
-      "size": 3632
+      "size": 6481
     },
     {
       "source": ".agents/skills/realsee-ai-inspect/SKILL.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-inspect/SKILL.md",
-      "size": 23119
+      "size": 22733
     },
     {
       "source": ".agents/skills/realsee-ai-leads/LICENSE",
@@ -731,17 +731,17 @@
     {
       "source": ".agents/skills/realsee-ai-leads/README.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-leads/README.md",
-      "size": 260
+      "size": 279
     },
     {
       "source": ".agents/skills/realsee-ai-leads/README.zh-CN.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-leads/README.zh-CN.md",
-      "size": 229
+      "size": 226
     },
     {
       "source": ".agents/skills/realsee-ai-leads/SKILL.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-leads/SKILL.md",
-      "size": 3829
+      "size": 4905
     },
     {
       "source": ".agents/skills/realsee-ai-manage/LICENSE",
@@ -751,17 +751,17 @@
     {
       "source": ".agents/skills/realsee-ai-manage/README.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-manage/README.md",
-      "size": 357
+      "size": 354
     },
     {
       "source": ".agents/skills/realsee-ai-manage/README.zh-CN.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-manage/README.zh-CN.md",
-      "size": 230
+      "size": 227
     },
     {
       "source": ".agents/skills/realsee-ai-manage/SKILL.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-manage/SKILL.md",
-      "size": 13397
+      "size": 13961
     },
     {
       "source": ".agents/skills/realsee-ai-mcp/LICENSE",
@@ -771,12 +771,12 @@
     {
       "source": ".agents/skills/realsee-ai-mcp/README.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-mcp/README.md",
-      "size": 312
+      "size": 309
     },
     {
       "source": ".agents/skills/realsee-ai-mcp/README.zh-CN.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-mcp/README.zh-CN.md",
-      "size": 227
+      "size": 224
     },
     {
       "source": ".agents/skills/realsee-ai-mcp/SKILL.md",
@@ -791,12 +791,12 @@
     {
       "source": ".agents/skills/realsee-ai-media/README.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-media/README.md",
-      "size": 286
+      "size": 283
     },
     {
       "source": ".agents/skills/realsee-ai-media/README.zh-CN.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-media/README.zh-CN.md",
-      "size": 229
+      "size": 226
     },
     {
       "source": ".agents/skills/realsee-ai-media/SKILL.md",
@@ -811,12 +811,12 @@
     {
       "source": ".agents/skills/realsee-ai-members/README.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-members/README.md",
-      "size": 283
+      "size": 280
     },
     {
       "source": ".agents/skills/realsee-ai-members/README.zh-CN.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-members/README.zh-CN.md",
-      "size": 231
+      "size": 228
     },
     {
       "source": ".agents/skills/realsee-ai-members/SKILL.md",
@@ -831,17 +831,17 @@
     {
       "source": ".agents/skills/realsee-ai-projects/README.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-projects/README.md",
-      "size": 291
+      "size": 324
     },
     {
       "source": ".agents/skills/realsee-ai-projects/README.zh-CN.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-projects/README.zh-CN.md",
-      "size": 232
+      "size": 229
     },
     {
       "source": ".agents/skills/realsee-ai-projects/SKILL.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-projects/SKILL.md",
-      "size": 8332
+      "size": 15635
     },
     {
       "source": ".agents/skills/realsee-ai-sharing/LICENSE",
@@ -851,12 +851,12 @@
     {
       "source": ".agents/skills/realsee-ai-sharing/README.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-sharing/README.md",
-      "size": 324
+      "size": 321
     },
     {
       "source": ".agents/skills/realsee-ai-sharing/README.zh-CN.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-sharing/README.zh-CN.md",
-      "size": 231
+      "size": 228
     },
     {
       "source": ".agents/skills/realsee-ai-sharing/SKILL.md",
@@ -871,17 +871,17 @@
     {
       "source": ".agents/skills/realsee-ai-space/README.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-space/README.md",
-      "size": 320
+      "size": 295
     },
     {
       "source": ".agents/skills/realsee-ai-space/README.zh-CN.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-space/README.zh-CN.md",
-      "size": 229
+      "size": 226
     },
     {
       "source": ".agents/skills/realsee-ai-space/SKILL.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-space/SKILL.md",
-      "size": 7155
+      "size": 9375
     },
     {
       "source": ".agents/skills/realsee-ai-transfer/LICENSE",
@@ -891,17 +891,17 @@
     {
       "source": ".agents/skills/realsee-ai-transfer/README.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-transfer/README.md",
-      "size": 305
+      "size": 302
     },
     {
       "source": ".agents/skills/realsee-ai-transfer/README.zh-CN.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-transfer/README.zh-CN.md",
-      "size": 232
+      "size": 229
     },
     {
       "source": ".agents/skills/realsee-ai-transfer/SKILL.md",
       "target": "plugins/realsee-skills/skills/realsee-ai-transfer/SKILL.md",
-      "size": 7154
+      "size": 7596
     },
     {
       "source": ".agents/skills/realsee-blender-reconstruction/LICENSE",
