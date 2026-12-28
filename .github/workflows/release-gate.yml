@@ -31,7 +31,9 @@ permissions:
 jobs:
   release-gate:
     name: Release gate
-    runs-on: ubuntu-latest
+    runs-on:
+      group: realsee-ci
+      labels: realsee-ci
     steps:
       - name: Checkout
         uses: actions/checkout@v6

@@ -11,7 +11,9 @@ permissions:
 jobs:
   gate:
     name: Release gate
-    runs-on: ubuntu-latest
+    runs-on:
+      group: realsee-ci
+      labels: realsee-ci
     timeout-minutes: 20
     permissions:
       contents: read
@@ -49,7 +51,9 @@ jobs:
   release:
     name: Build from fresh checkout and publish
     needs: gate
-    runs-on: ubuntu-latest
+    runs-on:
+      group: realsee-ci
+      labels: realsee-ci
     timeout-minutes: 10
     permissions:
       contents: write
