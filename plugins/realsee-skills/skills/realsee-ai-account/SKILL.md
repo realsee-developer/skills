@@ -1,7 +1,7 @@
 ---
 name: realsee-ai-account
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 description: Check your Realsee account ID, authorized team, and permissions on realsee.ai.
 ---
 

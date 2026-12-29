@@ -1,7 +1,7 @@
 ---
 name: realsee-ai-manage
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 description: Manage projects, spaces, and departments on realsee.ai. Create, rename, copy, or delete spaces, check costs, and manage activation, renewals, internal notes, and batch operations.
 ---
 

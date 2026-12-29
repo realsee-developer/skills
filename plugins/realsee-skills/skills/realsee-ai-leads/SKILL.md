@@ -1,7 +1,7 @@
 ---
 name: realsee-ai-leads
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 description: Triage visitor messages and draft sales follow-ups on realsee.ai. Update lead status or notes on request.
 ---
 

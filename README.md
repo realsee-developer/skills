@@ -146,7 +146,7 @@ Source-available under the [Realsee SDK License Agreement](LICENSE). This is not
 
 The shared tooling package and non-Argus skills use the Realsee SDK License Agreement dated 2026-09-22. The Argus research project, model weights and Argus skill directories retain their separate existing licenses; their files are unchanged by this update.
 
-## Realsee AI Public Beta (0.3.1)
+## Realsee AI Public Beta (0.3.2)
 
 Use Codex, Claude Code, or Antigravity with the [global MCP service](https://mcp.realsee.ai/mcp). These skills are available in this source tree only, outside the stable release. Start with [Connect](.agents/skills/realsee-ai-connect/SKILL.md). See the [setup guide](https://developer.realsee.ai/skills), ask in [#developer-help](https://discord.gg/JvxBZJkbNZ), or report a [skill issue](https://github.com/realsee-developer/skills/issues).
 

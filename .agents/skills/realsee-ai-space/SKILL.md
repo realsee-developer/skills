@@ -1,7 +1,7 @@
 ---
 name: realsee-ai-space
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 description: Look up a space on realsee.ai by code. Check project permissions, processing, activation, access, notes and task history.
 ---
 

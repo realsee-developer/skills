@@ -1,7 +1,7 @@
 ---
 name: realsee-ai-inspect
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 description: Check VR quality, floors, viewpoints, routes, VReo narration drafts and panorama authenticity on realsee.ai. Edit spaces, display, tours, tags, measurements, images, models and snapshots.
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: realsee-ai-mcp
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 description: Set up or troubleshoot the shared Console and Editor connection to realsee.ai. Check missing tools, sign-in issues, and team permissions.
 ---
 
@@ -42,6 +42,8 @@ Echo the codes and targets. Carry only this set into the requested follow-up. A 
 ## Native connections
 
 If both regional servers are installed, match the requested region to the server ID and exact HTTPS resource before sign-in or discovery. Do not use tool order, language, similar names or remembered IDs to infer the region. Stop on missing or conflicting identity fields. Never route a request for the China region through the Global connection. Recheck after reconnecting and invalidate cached schemas, selections and approvals on region or team changes.
+
+For a direct connection, add only `https://mcp.realsee.ai/mcp` in the host’s remote MCP settings. Reuse an existing connection. In the browser, verify the app, account, team and requested access. For any return address, verify the scheme, host, port and path. A loopback address returns the code to a local app. Only the user can confirm trust. For a device code, match it in the original terminal instead. If unsure, cancel without leaving Realsee. Never ask for a token or callback URL. A permission denial in a valid team is not a sign-in failure.
 
 1. OAuth issuer `https://mcp.realsee.ai`. Use `/.well-known/oauth-protected-resource/mcp`, `/.well-known/oauth-authorization-server` and root `/oauth/*` on that origin. Retired endpoints do not redirect. When replacing a retired endpoint, require fresh consent. Reuse an existing registration only if the issuer and resource match. Never migrate an old token.
 2. If authorization is required, pause the task. Give the user only the applicable native step below. Do not run the command, start sign-in, open a browser or approve on their behalf. Installing a plugin or checking discovery is not consent.
