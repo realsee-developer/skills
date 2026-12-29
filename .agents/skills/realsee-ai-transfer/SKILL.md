@@ -1,7 +1,7 @@
 ---
 name: realsee-ai-transfer
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 description: Check whether you can transfer spaces on realsee.ai, resolve blockers, and transfer ownership to a specific account and team.
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: realsee-ai-deliverables
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 description: Run read-only batch delivery checks on realsee.ai for missing, expired or restricted files. Download, quote or generate panoramas, RAW, models, point clouds, videos, floor plans or CAD on request.
 ---
 
@@ -33,6 +33,8 @@ For “Which files are missing, and what can I do?”, stay in this section. Nev
    Use the verified code for `space_get`. Pass `include_project_access: true` only if the live input schema supports it. Keep `project_access.delivery` and `project_access.download` separate. Missing fields mean unknown. Team permissions, a visible space and an allowed download entry cannot establish product access. If delivery is denied for a visible space, report only the restriction and stop for that space. Omit invisible targets. On revocation discard stale data. Stop the batch on identity or team mismatch.
 3. Use only currently authorized reads. Check `deliverable_list` for offered products, then all `deliverable_task_list` pages through `total_pages` for each eligible space. Verify the returned code every time. Match `task_type`, `target_format` when present and the relevant dates. Refresh individual tasks with `deliverable_task_get` only for an exact, unambiguous `task_ref`. Keep multiple versions separate. Never infer a format, select the newest silently or expose a task reference.
 4. Use the task's `availability` and the evidence below. For requested quality checks, use realsee-ai-inspect with the same space. A model reference or completed capture cannot prove an export exists.
+
+For each requested file, show the project, space, required type and format, decision and supporting evidence. Prefer a matching ready task over processing. If neither exists, report missing only after verifying the requirement, access, product and all pages. An empty task list alone proves nothing about what was ordered. Otherwise report unknown and explain why. Keep failures and expiration dates as evidence.
 
 | Evidence | Report |
 | --- | --- |

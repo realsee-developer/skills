@@ -1,7 +1,7 @@
 ---
 name: realsee-ai-connect
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 description: Connect Console and Editor on realsee.ai with a single sign-in from Codex, Claude Code, or Antigravity.
 ---
 
@@ -24,6 +24,8 @@ After reauthorization, discard previous selections, plans and approvals. Redisco
 For add-on task details, private downloads, export quotes and generation use realsee-ai-deliverables. Confirm the exact task and keep signed URLs out of chat.
 
 OAuth issuer `https://mcp.realsee.ai`. Use `/.well-known/oauth-protected-resource/mcp`, `/.well-known/oauth-authorization-server` and root `/oauth/*` on that origin. Retired endpoints do not redirect. When replacing a retired endpoint, require fresh consent. Never migrate an old token.
+
+For remote setup, see realsee-ai-mcp. Only the user may confirm a return address, including a local one. Cancel if unsure.
 
 Reply in the user's language. For advice only, explain without connecting. If the initial list omits `whoami`, search the selected connection by exact tool name, including deferred tools when supported. If unavailable, stop. Never substitute a department lookup.
 
@@ -84,7 +86,7 @@ Replace example values with verified business data. For transfers, DEST identifi
 
 <!-- realsee:contract -->
 
-Console and Editor share one authorized team per regional MCP connection. Check the team with `whoami {}`. If access is denied or the team must change, stop and ask the user to reauthorize through the host’s MCP settings. Verify the team again before continuing. Use listed standalone tools directly. For `console_read`, check `console_describe` first, then call e.g. `{"action":"lead_list","input":{"status":"unprocessed"}}`.
+Console and Editor share one authorized team per regional MCP connection. Check the team with `whoami {}`. For a missing action or denied permission, stop and explain the limit. Only ask the user to reauthorize through the host’s MCP settings for missing or expired sign-in or to switch teams. Verify the team again before continuing. Use listed standalone tools directly. For `console_read`, check `console_describe` first, then call e.g. `{"action":"lead_list","input":{"status":"unprocessed"}}`.
 
 Folder admins on realsee.ai can use `project_search` with `{"folder_keyword":"East"}` to find folders. Confirm ambiguous names by ID. For the read-only member view, use `{"folder_id":"1","folder_keyword":"","page_size":1,"verify_spaces":true}`. An empty keyword lists all projects. A nonblank keyword filters projects. Omitting `folder_keyword` selects the admin view. Membership is checked on each member-view request. On denial or error, stop without switching views. Keep the same arguments and pass each nonempty `folder_page.next` as `after`, even after an empty page. Only use `pair_verified` rows for space checks.
 

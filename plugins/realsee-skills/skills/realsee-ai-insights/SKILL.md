@@ -1,7 +1,7 @@
 ---
 name: realsee-ai-insights
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 description: Review operations on realsee.ai. Compare traffic, visitor actions, sources and geography and flag declines.
 ---
 

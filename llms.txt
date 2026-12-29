@@ -47,7 +47,7 @@ Argus v2.4.0 includes installed scripts: `node <skillDir>/scripts/check-local.mj
 
 Read [AGENTS.md](AGENTS.md) before changing this repository. [Development](docs/development.md) describes `setup:local`, rebuilding distributions, and CI; those maintenance steps are not required merely to use a skill. See [Support](SUPPORT.md) for failures and capability access. [简体中文使用指南](docs/zh-CN/usage.md).
 
-## Realsee AI Public Beta (0.3.1)
+## Realsee AI Public Beta (0.3.2)
 
 Use Codex, Claude Code, or Antigravity with the [global MCP service](https://mcp.realsee.ai/mcp). These skills are available in this source tree only, outside the stable release. Start with [Connect](.agents/skills/realsee-ai-connect/SKILL.md). See the [setup guide](https://developer.realsee.ai/skills), ask in [#developer-help](https://discord.gg/JvxBZJkbNZ), or report a [skill issue](https://github.com/realsee-developer/skills/issues).
 

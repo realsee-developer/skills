@@ -1,7 +1,7 @@
 ---
 name: realsee-ai-members
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 description: Find team members on realsee.ai, check their roles, edit their names, and move them between departments.
 ---
 
